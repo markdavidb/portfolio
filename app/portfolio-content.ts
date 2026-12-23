@@ -1,14 +1,21 @@
-export const portfolioContent = {
-  name: "David",
-  status: "Coming soon",
-  title: "My future portfolio.",
+﻿export const portfolioContent = {
+  name: "Mark David Boyko",
+  role: "Software Engineer",
   description:
-    "I’m building a place to share my projects and what I learn along the way.",
+    "I build Windows applications in C# and .NET and connect software with hardware.",
+  background:
+    "I started in infrastructure and Linux operations. Today, I work on system integration and data processing, with a focus on testing and maintainable code.",
+  education:
+    "I hold a B.Sc. in Computer Science from Holon Institute of Technology.",
+  github: "https://github.com/markdavidb",
+  linkedin: "https://www.linkedin.com/in/markdavidb/",
 };
 
-// Add approved public CV and portfolio facts here as they are published.
 export const approvedAnswers: Record<string, string> = {
   owner: `This is ${portfolioContent.name}’s portfolio.`,
-  portfolio_status: `The portfolio is ${portfolioContent.status.toLowerCase()}.`,
-  portfolio_purpose: `${portfolioContent.name} says, “${portfolioContent.description}”`,
+  role: `${portfolioContent.name} is a ${portfolioContent.role}.`,
+  focus: portfolioContent.description,
+  background: portfolioContent.background,
+  education: portfolioContent.education,
+  contact: `Connect on LinkedIn at ${portfolioContent.linkedin}`,
 };

@@ -1,17 +1,23 @@
-import { portfolioContent } from "./portfolio-content";
+﻿import Link from "next/link";
+import { portfolioContent as profile } from "./portfolio-content";
+import Sculpture from "./sculpture";
 
 export default function Home() {
   return (
-    <main className="portfolio">
-      <header className="portfolio-header">
-        {portfolioContent.name} / Portfolio
-      </header>
-
-      <section className="portfolio-intro" aria-labelledby="portfolio-title">
-        <p className="portfolio-status">{portfolioContent.status}</p>
-        <h1 id="portfolio-title">{portfolioContent.title}</h1>
-        <p className="portfolio-description">{portfolioContent.description}</p>
-      </section>
+    <main className="home">
+      <div className="intro">
+        <p className="greeting">{profile.role}</p>
+        <h1>
+          Mark David
+          <br />
+          Boyko<span>.</span>
+        </h1>
+        <p className="description">{profile.description}</p>
+        <Link className="work" href="/about#projects">
+          View projects <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
+      <Sculpture />
     </main>
   );
 }
