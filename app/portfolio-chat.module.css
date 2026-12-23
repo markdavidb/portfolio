@@ -1,4 +1,10 @@
-.widget {
+﻿.widget {
+  color-scheme: dark;
+  --background: #171b3a;
+  --text: #f5f1ff;
+  --muted: #c4c8e2;
+  --accent: #c7b5ff;
+  --line: #393e65;
   --chat-gap: clamp(0.75rem, 3vw, 1.5rem);
   --chat-bottom: max(var(--chat-gap), env(safe-area-inset-bottom));
   --launcher-size: 2.75rem;
@@ -18,12 +24,12 @@
   padding: 0 0.9rem;
   border: 0;
   border-radius: 999px;
-  background: var(--accent);
-  color: var(--background);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 650;
-  box-shadow: 0 5px 20px #0b0e2470;
+  background: #111621;
+  color: white;
+  box-shadow: 0 5px 16px #24174c22;
   cursor: pointer;
 }
 
@@ -32,7 +38,10 @@
   padding: 0;
 }
 
-.launcher:hover,
+.launcher:hover {
+  background: #1948ef;
+}
+
 .form button:not(:disabled):hover {
   background: #e0d6ff;
 }
