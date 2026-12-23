@@ -1,0 +1,268 @@
+.widget {
+  --chat-gap: clamp(0.75rem, 3vw, 1.5rem);
+  --chat-bottom: max(var(--chat-gap), env(safe-area-inset-bottom));
+  --launcher-size: 2.75rem;
+  position: fixed;
+  z-index: 20;
+  inset-inline-end: var(--chat-gap);
+  inset-block-end: var(--chat-bottom);
+}
+
+.launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: var(--launcher-size);
+  height: var(--launcher-size);
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--background);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  box-shadow: 0 5px 20px #0b0e2470;
+  cursor: pointer;
+}
+
+.panel:popover-open + .launcher {
+  width: var(--launcher-size);
+  padding: 0;
+}
+
+.launcher:hover,
+.form button:not(:disabled):hover {
+  background: #e0d6ff;
+}
+
+.panel {
+  --chat-height: 25rem;
+  display: none;
+  position: fixed;
+  inset: auto;
+  inset-inline-end: var(--chat-gap);
+  inset-block-end: calc(var(--chat-bottom) + var(--launcher-size) + 0.5rem);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  width: min(23rem, calc(100vw - 2 * var(--chat-gap)));
+  height: min(
+    var(--chat-height),
+    calc(
+      100dvh - var(--chat-bottom) - var(--chat-gap) - var(--launcher-size) -
+        0.5rem
+    )
+  );
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #1d2141;
+  color: var(--text);
+  box-shadow: 0 12px 40px #080a2066;
+}
+
+.panel:popover-open {
+  display: flex;
+}
+
+.panel:has(.welcome) {
+  --chat-height: 22rem;
+}
+
+.header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.875rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.header h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.header h2 svg {
+  color: var(--accent);
+}
+
+.close {
+  display: grid;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: #c7b5ff12;
+  color: var(--text);
+}
+
+.transcript {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.875rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.welcome {
+  margin-block: auto;
+  padding-inline: 0.25rem;
+}
+
+.welcome h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.welcome p {
+  max-width: 31ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.message {
+  flex-shrink: 0;
+  max-width: 92%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message p {
+  margin: 0;
+}
+
+.messageLabel {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.userMessage {
+  align-self: flex-end;
+  background: #303458;
+  border-bottom-right-radius: 0.2rem;
+}
+
+.assistantMessage {
+  align-self: flex-start;
+  background: var(--background);
+  border-bottom-left-radius: 0.2rem;
+}
+
+.pending,
+.error {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.error {
+  margin-bottom: 0.6rem;
+  color: #ffb8bd;
+}
+
+.composer {
+  flex-shrink: 0;
+  padding: 0.65rem 0.75rem 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.form {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--background);
+}
+
+.form:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #c7b5ff20;
+}
+
+.form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.form input::placeholder {
+  color: var(--muted);
+}
+
+.form button {
+  display: grid;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: var(--background);
+  cursor: pointer;
+}
+
+.form button:disabled {
+  background: #c7b5ff12;
+  color: var(--muted);
+  cursor: default;
+}
+
+.widget button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.attribution {
+  margin: 0.35rem 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
