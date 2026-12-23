@@ -16,6 +16,18 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Portfolio chat
+
+The chat uses the Gemini 3.5 Flash-Lite API. Set `GEMINI_API_KEY` in `.env.local`
+for local development or in your hosting provider's server environment variables.
+The API key stays on the server. Obtain a key from [Google AI Studio](https://aistudio.google.com/apikey)
+and use a free-tier project if you want to avoid charges. Update the shared
+portfolio information and `approvedAnswers` in `app/portfolio-content.ts` as the
+site grows. Add only public CV and portfolio facts you are comfortable sharing.
+Gemini selects relevant fact IDs, and the server returns the corresponding
+approved text. Questions outside the published information receive a fixed
+response.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
