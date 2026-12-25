@@ -28,6 +28,21 @@ Gemini selects relevant fact IDs, and the server returns the corresponding
 approved text. Questions outside the published information receive a fixed
 response.
 
+## Portfolio MCP server
+
+Use Node.js 24 and set `MCP_SERVICE_TOKEN` to a private bearer token in your
+environment or `.env.local`. Set `PORT` if the default port 3001 is unavailable.
+
+```bash
+npm run mcp:dev
+npm run mcp:test
+```
+
+The independent server listens at `http://127.0.0.1:3001/mcp` and requires an
+`Authorization: Bearer <token>` header for each request. Use `npm run mcp:start`
+to run without file watching. The tests use an ephemeral loopback port and a
+test-only token, so they can run alongside the development server.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
