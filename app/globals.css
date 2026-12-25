@@ -28,11 +28,14 @@ body {
   color: inherit;
   font-weight: 600;
 }
-.portfolio a:hover,
+.portfolio a:where(:not(nav a)):hover,
 h1 span,
-.portfolio:has(.home) nav a:first-child,
-.portfolio:has(.about) nav a:nth-child(2) {
+.portfolio nav a[aria-current] {
   color: var(--accent);
+}
+.portfolio nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 .portfolio :focus-visible {
   outline: 3px solid var(--accent);
@@ -291,9 +294,6 @@ h1 {
     font-size: 0.9rem;
     gap: 1rem;
   }
-  .portfolio nav a:first-child {
-    display: none;
-  }
   .portfolio .connect {
     font-size: 0.88rem;
     padding-inline: 0.8rem;
@@ -329,11 +329,14 @@ h1 {
     padding-top: 1.25rem;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 400px) {
   .portfolio nav {
     gap: 0.65rem;
   }
   .portfolio .connect {
     padding-inline: 0.6rem;
+  }
+  .portfolio .connect svg {
+    display: none;
   }
 }

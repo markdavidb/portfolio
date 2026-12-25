@@ -1,5 +1,5 @@
 import Computer from "./computer";
-import { portfolioContent as profile } from "./portfolio-content";
+import { portfolioContent as profile } from "../portfolio-content";
 
 // Add any JSX here. The mouse cycles through these screens and back to the smile.
 const screens = [

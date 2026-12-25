@@ -5,7 +5,7 @@ import {
   MAX_CHAT_MESSAGES,
   MAX_QUESTION_LENGTH,
   type ChatMessage,
-} from "./chat";
+} from "../chat";
 import styles from "./portfolio-chat.module.css";
 
 function ChatIcon() {
