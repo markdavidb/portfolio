@@ -17,7 +17,7 @@ body {
   display: grid;
   grid-template-rows: auto 1fr auto;
 }
-.portfolio :where(header, nav, a, footer, footer span, .greeting) {
+.portfolio :where(nav, a, footer, footer span, .greeting) {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -37,11 +37,11 @@ h1 span,
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
-.portfolio :focus-visible {
+.portfolio :where(a, .computer-mouse):focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
-.portfolio header {
+.portfolio > header {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   padding-block: clamp(1.25rem, 3.5vh, 2.75rem);
@@ -102,25 +102,12 @@ h1 {
   max-width: 39ch;
   letter-spacing: -0.02em;
 }
-.portfolio .work {
-  width: fit-content;
-  margin-top: 2rem;
-  border-radius: 3rem;
-  padding: 0.25rem 1.5rem;
-  background: #10141c;
-  color: white;
-  gap: 1.25rem;
-}
-.work span {
-  font-size: 1.4rem;
-  font-weight: 400;
-}
-.portfolio .work:hover {
-  background: var(--accent);
-}
 .illustration {
   position: relative;
   container-type: inline-size;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   width: min(100%, max(80%, 68svh));
   justify-self: center;
   aspect-ratio: 1;
@@ -131,6 +118,10 @@ h1 {
 .illustration > svg {
   display: block;
   width: 100%;
+}
+.computer-mouse,
+.computer-screen a {
+  -webkit-tap-highlight-color: transparent;
 }
 .computer-mouse {
   position: absolute;
@@ -161,8 +152,13 @@ h1 {
   right: 3%;
   bottom: 21%;
 }
-.illustration:has(.computer-mouse:is(:hover, :focus-visible)) .mouse-shell {
+.illustration:has(.computer-mouse:focus-visible) .mouse-shell {
   fill: #ccdbff;
+}
+@media (hover: hover) {
+  .illustration:has(.computer-mouse:hover) .mouse-shell {
+    fill: #ccdbff;
+  }
 }
 .illustration:has(.computer-mouse:active) .mouse-shell {
   fill: var(--accent);
@@ -196,14 +192,16 @@ h1 {
   width: 13cqw;
 }
 .computer-screen span {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
   font-size: 4.4cqw;
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 .computer-screen span svg {
-  display: inline-block;
-  width: 0.55em;
-  vertical-align: baseline;
+  width: 0.8em;
+  height: 0.8em;
 }
 .computer-screen a:hover span {
   text-decoration-thickness: 0.14em;
@@ -234,7 +232,7 @@ h1 {
 }
 .portfolio footer {
   border-top: 1px solid var(--line);
-  padding: 1.3rem 8rem 1.3rem 0;
+  padding: 0.75rem 4rem max(0.75rem, env(safe-area-inset-bottom)) 0;
   gap: 2rem;
   font-size: 0.93rem;
 }
@@ -287,7 +285,7 @@ h1 {
   .portfolio {
     width: 90%;
   }
-  .portfolio header {
+  .portfolio > header {
     display: flex;
     justify-content: space-between;
     padding-block: 1rem;
@@ -311,30 +309,24 @@ h1 {
   h1 {
     font-size: min(17vw, 6.5rem);
   }
-  .portfolio .work {
-    margin-top: 1.25rem;
-    font-size: 0.92rem;
-  }
   .illustration {
-    width: min(100%, 26rem);
-    justify-self: center;
-    margin: 0;
+    width: min(calc(100% - 1.75rem), 26rem);
+    margin-right: 1.75rem;
   }
   .portfolio footer {
-    flex-wrap: wrap;
-    gap: 0 1.3rem;
-    padding: 1rem 6rem 1.5rem 0;
-    font-size: 0.85rem;
-  }
-  .portfolio footer span {
-    margin: 0;
-    width: 100%;
+    gap: clamp(0.75rem, 4vw, 2rem);
+    padding-right: 3.5rem;
+    font-size: 0.875rem;
   }
   .about {
     padding-top: 1.25rem;
   }
 }
 @media (max-width: 400px) {
+  .portfolio footer a,
+  .portfolio footer span {
+    gap: 0.25rem;
+  }
   .portfolio nav {
     gap: 0.65rem;
   }
@@ -343,5 +335,18 @@ h1 {
   }
   .portfolio .connect svg {
     display: none;
+  }
+}
+@media (max-width: 350px) {
+  .portfolio footer {
+    gap: 0.625rem;
+    font-size: 0.8125rem;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .portfolio nav {
+    font-size: 0.85rem;
+    gap: 0.5rem;
   }
 }

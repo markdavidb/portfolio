@@ -14,24 +14,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  min-width: var(--launcher-size);
+  width: var(--launcher-size);
   height: var(--launcher-size);
-  padding: 0 0.9rem;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 650;
+  border-radius: 50%;
   background: var(--ink);
   color: white;
   box-shadow: 0 5px 16px #10141c22;
   cursor: pointer;
-}
-
-.panel:popover-open + .launcher {
-  width: var(--launcher-size);
-  padding: 0;
 }
 
 .launcher:hover,
@@ -160,9 +151,9 @@
   cursor: pointer;
 }
 
-.welcome button span {
-  font-size: 1.15rem;
-  font-weight: 400;
+.welcome button svg {
+  flex-shrink: 0;
+  color: var(--accent);
 }
 
 .welcome button:hover {

@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import Arrow from "./arrow";
 import Computer from "./computer";
 import { featuredProject } from "../portfolio-content";
 
@@ -12,6 +13,7 @@ const screens = [
   <a
     key={featuredProject.url}
     href={featuredProject.url}
+    draggable={false}
     className={pixelFont.className}
   >
     <svg viewBox="0 0 36 22" fill="currentColor" aria-hidden="true">
@@ -21,10 +23,7 @@ const screens = [
     </svg>
     {featuredProject.name}
     <span>
-      Visit site{" "}
-      <svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true">
-        <path d="M1 0h6v6H5V3H4v1H3v1H2v1H1v1H0V5h1V4h1V3h1V2H1z" />
-      </svg>
+      Visit site <Arrow />
     </span>
   </a>,
 ];

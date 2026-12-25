@@ -6,6 +6,7 @@ import {
   MAX_QUESTION_LENGTH,
   type ChatMessage,
 } from "../chat";
+import Arrow from "./arrow";
 import styles from "./portfolio-chat.module.css";
 
 const suggestions = [
@@ -89,7 +90,8 @@ export default function PortfolioChat() {
     }
   }, [isOpen, messages, isPending, error]);
 
-  async function sendQuestion(content: string) {
+  async function sendQuestion(suggestion?: string) {
+    const content = suggestion ?? question.trim();
     if (!content || isPending) {
       return;
     }
@@ -99,7 +101,9 @@ export default function PortfolioChat() {
       { role: "user", content },
     ];
     setMessages(nextMessages);
-    setQuestion("");
+    if (!suggestion) {
+      setQuestion("");
+    }
     setError("");
     setIsPending(true);
     inputRef.current?.focus();
@@ -130,7 +134,7 @@ export default function PortfolioChat() {
       ]);
     } catch (cause) {
       setMessages(messages);
-      setQuestion(content);
+      setQuestion(question || content);
       setError(
         cause instanceof Error
           ? cause.message
@@ -185,7 +189,7 @@ export default function PortfolioChat() {
                   onClick={() => sendQuestion(suggestion)}
                 >
                   {suggestion}
-                  <span aria-hidden="true">↗</span>
+                  <Arrow />
                 </button>
               ))}
             </div>
@@ -219,7 +223,7 @@ export default function PortfolioChat() {
             className={styles.form}
             onSubmit={(event) => {
               event.preventDefault();
-              sendQuestion(question.trim());
+              sendQuestion();
             }}
           >
             <input
@@ -252,7 +256,6 @@ export default function PortfolioChat() {
         aria-label={isOpen ? "Close chat" : "Ask AI"}
       >
         {isOpen ? <CloseIcon /> : <ChatIcon />}
-        {!isOpen && "Ask AI"}
       </button>
     </div>
   );
