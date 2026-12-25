@@ -178,8 +178,7 @@ h1 {
   transform: matrix(1, 0.17, 0, 1, 0, 0);
   color: white;
   text-align: center;
-  font-size: 4.4cqw;
-  letter-spacing: -0.04em;
+  font-size: 5.8cqw;
 }
 .portfolio .computer-screen a {
   height: 100%;
@@ -187,18 +186,24 @@ h1 {
   justify-content: center;
   gap: 1.2cqw;
   color: white;
-  line-height: 1.1;
+  font-weight: 400;
+  line-height: 0.9;
   border-radius: 3.5cqw;
   outline-color: white;
   outline-offset: -1cqw;
 }
-.computer-screen svg {
-  width: 7.5cqw;
+.computer-screen a > svg {
+  width: 13cqw;
 }
 .computer-screen span {
-  font-size: 3.6cqw;
+  font-size: 4.4cqw;
   text-decoration: underline;
   text-underline-offset: 0.15em;
+}
+.computer-screen span svg {
+  display: inline-block;
+  width: 0.55em;
+  vertical-align: baseline;
 }
 .computer-screen a:hover span {
   text-decoration-thickness: 0.14em;

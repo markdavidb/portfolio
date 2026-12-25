@@ -11,6 +11,11 @@
   linkedin: "https://www.linkedin.com/in/markdavidb/",
 };
 
+export const featuredProject = {
+  name: "Sefer Tipulim",
+  url: "https://www.sefertipulim.com/",
+};
+
 export const approvedAnswers: Record<string, string> = {
   owner: `This is ${portfolioContent.name}’s portfolio.`,
   role: `${portfolioContent.name} is a ${portfolioContent.role}.`,

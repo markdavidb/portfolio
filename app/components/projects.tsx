@@ -1,4 +1,4 @@
-﻿import { portfolioContent as profile } from "../portfolio-content";
+﻿import { featuredProject } from "../portfolio-content";
 
 export default function Projects() {
   return (
@@ -6,14 +6,14 @@ export default function Projects() {
       <h2 id="projects-heading">Projects</h2>
       <article>
         <h3>
-          <a href={profile.github + "/Pension-Route"}>
-            Pension Route <span aria-hidden="true">↗</span>
+          <a href={featuredProject.url}>
+            {featuredProject.name} <span aria-hidden="true">↗</span>
           </a>
         </h3>
         <p>
-          I built this Python desktop tool to practice web scraping. Select an
-          Israeli pension provider to see which of its investment tracks has the
-          highest year-to-date return.
+          I built a digital service log for Israeli drivers. For each car, you
+          can search past repairs, store receipts and insurance documents, and
+          set reminders for upcoming maintenance.
         </p>
       </article>
     </section>
