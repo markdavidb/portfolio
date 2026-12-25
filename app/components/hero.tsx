@@ -1,5 +1,4 @@
-﻿import Link from "next/link";
-import { portfolioContent as profile } from "../portfolio-content";
+﻿import { portfolioContent as profile } from "../portfolio-content";
 
 export default function Hero() {
   return (
@@ -11,9 +10,6 @@ export default function Hero() {
         Boyko<span>.</span>
       </h1>
       <p className="description">{profile.description}</p>
-      <Link className="work" href="/about#projects">
-        View projects <span aria-hidden="true">↗</span>
-      </Link>
     </div>
   );
 }

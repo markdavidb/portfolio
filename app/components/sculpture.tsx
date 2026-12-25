@@ -1,15 +1,30 @@
+import localFont from "next/font/local";
+import Arrow from "./arrow";
 import Computer from "./computer";
-import { portfolioContent as profile } from "../portfolio-content";
+import { featuredProject } from "../portfolio-content";
+
+const pixelFont = localFont({
+  src: "../fonts/jersey-10/latin.woff2",
+  preload: false,
+});
 
 // Add any JSX here. The mouse cycles through these screens and back to the smile.
 const screens = [
-  <a key="pension-route" href={profile.github + "/Pension-Route"}>
-    <svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true">
-      <path d="M0 0h12v2h2v2h16v2h2v16h-2v2H2v-2H0z" />
-      <path d="M3 7h9V5h2v2h15v2H3z" fill="var(--accent)" />
+  <a
+    key={featuredProject.url}
+    href={featuredProject.url}
+    draggable={false}
+    className={pixelFont.className}
+  >
+    <svg viewBox="0 0 36 22" fill="currentColor" aria-hidden="true">
+      <path d="M8 0h20v2h2v4h2v2h4v2h-4v2h2v8h-2v2h-5v-3H9v3H4v-2H2v-8h2v-2H0V8h4V6h2V2h2z" />
+      <path fill="#1031c3" d="M10 2h16v2h2v5H8V4h2zM5 12h6v3H5zm20 0h6v3h-6z" />
+      <path fill="#91ceff" d="M12 3h3v2h-2v2h-3V5h2zM2 17h32v2H2z" />
     </svg>
-    Pension Route
-    <span>GitHub ↗</span>
+    {featuredProject.name}
+    <span>
+      Visit site <Arrow />
+    </span>
   </a>,
 ];
 

@@ -1,12 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   MAX_CHAT_MESSAGES,
   MAX_QUESTION_LENGTH,
   type ChatMessage,
 } from "../chat";
+import Arrow from "./arrow";
 import styles from "./portfolio-chat.module.css";
+
+const suggestions = [
+  "What does David build?",
+  "What’s his background?",
+  "How can I contact him?",
+];
 
 function ChatIcon() {
   return (
@@ -78,15 +85,13 @@ export default function PortfolioChat() {
   }, [isOpen]);
 
   useEffect(() => {
-    if (transcriptRef.current) {
+    if (transcriptRef.current && messages.length > 0) {
       transcriptRef.current.scrollTop = transcriptRef.current.scrollHeight;
     }
   }, [isOpen, messages, isPending, error]);
 
-  async function sendQuestion(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const content = question.trim();
-
+  async function sendQuestion(suggestion?: string) {
+    const content = suggestion ?? question.trim();
     if (!content || isPending) {
       return;
     }
@@ -96,7 +101,9 @@ export default function PortfolioChat() {
       { role: "user", content },
     ];
     setMessages(nextMessages);
-    setQuestion("");
+    if (!suggestion) {
+      setQuestion("");
+    }
     setError("");
     setIsPending(true);
     inputRef.current?.focus();
@@ -127,7 +134,7 @@ export default function PortfolioChat() {
       ]);
     } catch (cause) {
       setMessages(messages);
-      setQuestion(content);
+      setQuestion(question || content);
       setError(
         cause instanceof Error
           ? cause.message
@@ -149,8 +156,7 @@ export default function PortfolioChat() {
         aria-labelledby="portfolio-chat-title"
       >
         <header className={styles.header}>
-          <h2 id="portfolio-chat-title">
-            <ChatIcon />
+          <h2 id="portfolio-chat-title" className="greeting">
             Portfolio chat
           </h2>
           <button
@@ -173,8 +179,19 @@ export default function PortfolioChat() {
         >
           {messages.length === 0 && (
             <div className={styles.welcome}>
-              <h3>Ask me about David.</h3>
-              <p>I can answer questions about his portfolio and CV.</p>
+              <h3>
+                Ask about David<span>.</span>
+              </h3>
+              {suggestions.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  onClick={() => sendQuestion(suggestion)}
+                >
+                  {suggestion}
+                  <Arrow />
+                </button>
+              ))}
             </div>
           )}
 
@@ -202,7 +219,13 @@ export default function PortfolioChat() {
               {error}
             </p>
           )}
-          <form className={styles.form} onSubmit={sendQuestion}>
+          <form
+            className={styles.form}
+            onSubmit={(event) => {
+              event.preventDefault();
+              sendQuestion();
+            }}
+          >
             <input
               ref={inputRef}
               type="text"
@@ -222,7 +245,6 @@ export default function PortfolioChat() {
               <SendIcon />
             </button>
           </form>
-          <p className={styles.attribution}>Powered by Gemini</p>
         </div>
       </section>
       <button
@@ -234,7 +256,6 @@ export default function PortfolioChat() {
         aria-label={isOpen ? "Close chat" : "Ask AI"}
       >
         {isOpen ? <CloseIcon /> : <ChatIcon />}
-        {!isOpen && "Ask AI"}
       </button>
     </div>
   );
