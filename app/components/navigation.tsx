@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 
 const links = [
   { href: "/", label: "Home" },
@@ -10,29 +10,21 @@ const links = [
   { href: "/about#projects", label: "Projects" },
 ];
 
-function subscribeToHash(onChange: () => void) {
-  // Next.js can update the fragment with pushState, which skips hashchange.
-  if ("navigation" in window && window.navigation instanceof EventTarget) {
-    const navigation = window.navigation;
-    navigation.addEventListener("currententrychange", onChange);
-    return () => navigation.removeEventListener("currententrychange", onChange);
-  }
-
-  window.addEventListener("hashchange", onChange);
-  window.addEventListener("popstate", onChange);
-  return () => {
-    window.removeEventListener("hashchange", onChange);
-    window.removeEventListener("popstate", onChange);
-  };
-}
-
 export default function Navigation() {
   const pathname = usePathname();
-  const hash = useSyncExternalStore(
-    subscribeToHash,
-    () => window.location.hash,
-    () => "",
-  );
+  const [hash, setHash] = useState("");
+
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    window.addEventListener("popstate", syncHash);
+    return () => {
+      window.removeEventListener("hashchange", syncHash);
+      window.removeEventListener("popstate", syncHash);
+    };
+  }, [pathname]);
+
   const inProjects = pathname === "/about" && hash === "#projects";
   const current = inProjects ? "/about#projects" : pathname;
   const currentType = inProjects ? "location" : "page";
@@ -43,6 +35,7 @@ export default function Navigation() {
         <Link
           key={href}
           href={href}
+          onNavigate={() => setHash(new URL(href, window.location.href).hash)}
           aria-current={current === href ? currentType : undefined}
         >
           {label}
